@@ -1,0 +1,17 @@
+﻿=== Ringbuffer (src/ringbuffer.c), RINGBUFFER_SIZE = 64, kapacitet = 63 ===
+
+[PASS] RB-01  Init giver en tom buffer med nulstillede data (69 checks)
+[PASS] RB-02  Put og Get af en enkelt byte (6 checks)
+[PASS] RB-03  FIFO: 63 bytes kommer ud i samme raekkefoelge, Count passer hele vejen (315 checks)
+[PASS] RB-04  Fuld buffer (overrun): byte 64 afvises, de 63 gemte er uroerte (131 checks)
+[PASS] RB-05  Efter en Get paa fuld buffer er der plads til praecis en byte igen (3 checks)
+[PASS] RB-06  Wrap-around: fyld, overrun og toem ved alle 64 start-positioner (12352 checks)
+[PASS] RB-07  Flush smider ventende bytes vaek; bufferen virker bagefter (7 checks)
+[PASS] RB-08  GetLatest: de 5 seneste bytes, aeldste foerst (ogsaa efter laesning, flush og wrap) (16 checks)
+[PASS] RB-09  2.000.000 tilfaeldige Put/Get/Flush/Count/GetLatest sammenlignet med en referencemodel (5115276 checks)
+       modtaget=20000000  forkerte=0  max fyld=63
+[PASS] RB-10a To samtidige traade, producer venter ved fuld buffer: 20 mio. bytes uden tab/fejl (2009 checks)
+       accepteret=3627538  afvist (overrun)=16372462  modtaget=3627538  forkerte=0  max fyld=63
+[PASS] RB-10b To samtidige traade, producer smider vaek ved fuld buffer (som ISR'en) (5 checks)
+
+Ringbuffer: 11 passed, 0 failed

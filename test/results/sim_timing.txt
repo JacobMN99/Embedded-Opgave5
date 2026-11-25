@@ -1,0 +1,28 @@
+﻿=== Timing-simulering: 9600 baud, ringbuffer 64 (63 pladser) ===
+
+Tabel 1: PC'en ignorerer ";n;" og sender videre
+
+| Interval | Displaylinje | Sendt | Overruns | Max fyld | 1. overrun | Laengste Service() | Ekko = accepterede |
+|---|---|---|---|---|---|---|---|
+| 1 ms    | intet   |  57600 |      0 |  1/63 | -      | 0.0 ms   | OK |
+| 1 ms    | 3.1 ms  |  57600 |  36240 | 63/63 | 22.3 s | 38.1 s   | OK |
+| 1 ms    | 5.0 ms  |  57600 |  52776 | 63/63 | 5.0 s  | 55.3 s   | OK |
+| 2 ms    | 3.1 ms  |  30000 |      0 |  2/63 | -      | 0.1 ms   | OK |
+| 2 ms    | 5.0 ms  |  30000 |      0 |  3/63 | -      | 1.1 ms   | OK |
+| 3 ms    | 5.0 ms  |  20000 |      0 |  2/63 | -      | 0.0 ms   | OK |
+| 5 ms    | 5.0 ms  |  12000 |      0 |  2/63 | -      | 0.0 ms   | OK |
+| 10 ms   | 5.0 ms  |   6000 |      0 |  1/63 | -      | 0.0 ms   | OK |
+| 121 ms  | 5.0 ms  |    991 |      0 |  1/63 | -      | 0.0 ms   | OK |
+| 1000 ms | 5.0 ms  |    120 |      0 |  1/63 | -      | 0.0 ms   | OK |
+
+Tabel 2: PC'en reagerer paa foerste ";n;" med '-', ':' ... ';' og starter forfra fra 0
+
+| Interval | Displaylinje | Reaktionstid | Sendt | Overruns | Rapporter modtaget | Genstarter | Laengste Service() |
+|---|---|---|---|---|---|---|---|
+| 1 ms    | 3.1 ms  |   0 ms |  57566 |      6 |      6 |    2 | 63.5 ms  |
+| 1 ms    | 3.1 ms  |  20 ms |  57415 |     44 |     44 |    2 | 112.3 ms |
+| 1 ms    | 5.0 ms  |  20 ms |  56805 |    199 |    199 |    9 | 122.7 ms |
+| 1 ms    | 5.0 ms  | 100 ms |  54886 |    888 |    767 |    9 | 429.5 ms |
+| 2 ms    | 5.0 ms  |  20 ms |  30000 |      0 |      0 |    0 | 1.1 ms   |
+
+Ekko-kontrol (tabel 1): OK i alle scenarier

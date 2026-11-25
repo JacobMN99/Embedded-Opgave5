@@ -1,0 +1,22 @@
+﻿| ID | Fejl indfoert | Fil | Resultat | Test der fangede den |
+|---|---|---|---|---|
+| M01 | Put: ingen kontrol af fuld buffer (Head overhaler Tail) | ringbuffer.c | Fanget | RB-04, RB-05, RB-06, RB-09, RB-10a, RB-10b |
+| M02 | Put: forkert wrap af Head | ringbuffer.c | Fanget | RB-04, RB-05, RB-06, RB-08, RB-09, RB-10a, RB-10b |
+| M03 | Get: laeser fra tom buffer | ringbuffer.c | Fanget | RB-01, RB-02, RB-04, RB-07, haenger efter RB-07 (timeout 60 s) |
+| M04 | Count: mangler maske ved wrap | ringbuffer.c | Fanget | RB-06, RB-09, RB-10a, RB-10b |
+| M05 | Flush: flytter Head (producerens) i stedet for Tail | ringbuffer.c | Fanget | RB-07, RB-08, RB-09 |
+| M06 | GetLatest: off-by-one | ringbuffer.c | Fanget | RB-08, RB-09 |
+| M07 | Put: Head flyttes FOER data skrives (race mod forbrugeren) | ringbuffer.c | Fanget | RB-10a, RB-10b |
+| M08 | Kontroltegn tjekkes ogsaa for foerste byte | buffer_protocol.c | Fanget | BP-15 |
+| M09 | Kontroltegn ('_' '-' ':') tolkes altid som kontrol, ogsaa naar de er data | buffer_protocol.c | Fanget | BP-05, BP-06, BP-07, BP-08, BP-12, BP-15, BP-18 |
+| M10 | Overrun-rapport mangler afsluttende semikolon | buffer_protocol.c | Fanget | BP-08, BP-09, BP-12 |
+| M11 | Ekko-loekken stopper ikke ved reset | buffer_protocol.c | Fanget | BP-19 |
+| M12 | SYNC-taelleren taelles ikke op | buffer_protocol.c | Fanget | BP-13 |
+| M13 | Reset smider ikke ventende bytes vaek | buffer_protocol.c | Fanget | BP-10, BP-13, BP-14, BP-17, BP-19 |
+| M14 | Navn sendes uden koloner | buffer_protocol.c | Fanget | BP-02, BP-03, BP-10, BP-14, BP-17 |
+| M15 | EEPROM: kontrolvaerdien tjekkes ikke | runtime_storage.c | Fanget | RS-01, RS-03, RS-05, RS-07, RS-08 |
+| M16 | EEPROM: ingen wear-leveling | runtime_storage.c | Fanget | RS-06, RS-07, RS-08 |
+| M17 | Knap: ingen debounce | external_interrupt.c | Fanget | EI-03, EI-04, EI-05, EI-06 |
+| M18 | Knap: skifter ikke til stigende flanke | external_interrupt.c | Fanget | EI-02, EI-03, EI-04, EI-05, EI-06 |
+
+18 af 18 indfoerte fejl blev fanget af testene.

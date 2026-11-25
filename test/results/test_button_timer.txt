@@ -1,0 +1,20 @@
+﻿=== Knap (src/external_interrupt.c) og timere (src/timer.c) ===
+
+       periode = 1.000000 s
+[PASS] TM-01  Timer 1: Timer1_Init_ms(1000) -> CTC, prescaler 256, OCR1A = 62499 = praecis 1,000000 s (4 checks)
+[PASS] TM-02  Timer 0: CTC, prescaler 64, OCR0A = 249 -> 1,000 ms (4 checks)
+[PASS] TM-03  Timer 1 ISR: toggler LED paa PB2 og saetter flaget (3 checks)
+       BAUD=9600  UBRR=207  faktisk=9615.4 baud  fejl=+0.16 %
+[PASS] TM-04  UART: UBRR og baudrate-fejl (U2X) ved 16 MHz (2 checks)
+[PASS] TM-05  TWI: TWBR0 = 12 giver 400 kHz til displayet (2 checks)
+[PASS] EI-01  Init: PD2 input med pull-up, LED-pin output, INT0 paa faldende flanke (6 checks)
+[PASS] EI-02  Et rent tryk: DOWN=1, LED toggler, skifter til stigende flanke; slip: UP=1 (9 checks)
+[PASS] EI-03  Tryk med 5 prel paa hver flanke (inden for 30 ms) -> taelles som 1 tryk (3 checks)
+[PASS] EI-04  1000 tryk med prel -> DOWN = UP = 1002, LED har toggled 1002 gange (3 checks)
+[PASS] EI-05  Tryk lige over 16-bit wrap af ms-taelleren (65535 -> 0) taelles korrekt (4 checks)
+       efter kort tryk:    DOWN=1004 UP=1003, venter paa STIGENDE flanke
+       efter normalt tryk: DOWN=1004 UP=1004, venter paa faldende flanke
+       efter normalt tryk: DOWN=1005 UP=1005, venter paa faldende flanke
+[PASS] EI-06  Observation: et meget kort tryk (< 30 ms) - hvad sker der med de naeste tryk? (3 checks)
+
+Knap og timer: 11 passed, 0 failed

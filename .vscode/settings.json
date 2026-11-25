@@ -1,0 +1,16 @@
+{
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/My_Project/default",
+    "mplab.clangd.arguments": [
+        "--header-insertion=never"
+    ],
+    "mplab.clangd.path": "C:\\Program Files (x86)\\Microchip\\MPLABXC8\\v3.0.0\\bin\\xc8-clangd.exe",
+    "memory-inspector.debugTypes": [
+        "arm-debugger",
+        "embedded-debug",
+        "gdb",
+        "gdbtarget",
+        "mplab-core-da"
+    ],
+    "cmake.sourceDirectory": "${workspaceFolder}/cmake/My_Project/default",
+    "C_Cpp.intelliSenseEngine": "disabled"
+}

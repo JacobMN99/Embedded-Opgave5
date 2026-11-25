@@ -1,0 +1,15 @@
+﻿=== EEPROM-lagring af minutter (src/runtime_storage.c) ===
+
+[PASS] RS-01  Slettet EEPROM (0xFF) -> 0 minutter (1 checks)
+[PASS] RS-02  EEPROM fyldt med 0x00 -> 0 minutter (0 == ~0 er falsk, saa slots er ugyldige) (1 checks)
+[PASS] RS-03  Gem minut 1..1000 -> Load giver altid den senest gemte vaerdi (1001 checks)
+[PASS] RS-04  Genstart: tiden fortsaetter (Load * 60 = sekunder i displayet) (2 checks)
+[PASS] RS-05  Store vaerdier: 65536 (over 16 bit) og 0xFFFFFFFE gemmes korrekt (2 checks)
+       hoejeste adresse=125  max skrivninger paa en byte=1000 (uden wear-leveling: 16000)
+       levetid ved 100.000 skrivninger pr. celle: ca. 3.0 aar
+[PASS] RS-06  Wear-leveling: 16.000 minutter fordeles over 16 slots i adresse 0..127 (3 checks)
+       2288 scenarier, 0 med forkert vaerdi
+[PASS] RS-07  Stroemsvigt efter 0..7 byte-skrivninger: Load giver gammel eller ny vaerdi, aldrig skrald (1 checks)
+[PASS] RS-08  Et beskadiget slot (bitfejl) ignoreres (1 checks)
+
+EEPROM: 8 passed, 0 failed

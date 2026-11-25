@@ -1,0 +1,28 @@
+﻿=== Protokol (src/buffer_protocol.c) - testen spiller PC-programmet ===
+
+[PASS] BP-01  Starttilstand: alt undtagen ':' ignoreres (intet ekko, ingen taelling) (4 checks)
+       UART0 (6 bytes): ":Thor:"
+[PASS] BP-02  ':' -> ":Thor:" sendes paa UART0 praecis en gang, venter paa ';' (4 checks)
+[PASS] BP-03  Mens der ventes paa ';': tal ignoreres, nyt ':' sender navnet igen (3 checks)
+[PASS] BP-04  ';' starter ringbuffer-testen (1 checks)
+[PASS] BP-05  Ekko: 0..255 med wrap til 0, 4 runder (1034 bytes), main-loop efter hver byte (1037 checks)
+[PASS] BP-06  Kontroltegn som data: '_'(95) '-'(45) ':'(58) ';'(59) 0x96(150) ekkoes naar de er det naeste tal (122 checks)
+[PASS] BP-07  Burst: 63 bytes (fuld buffer) foer main-loopen kommer til -> ingen overrun (3 checks)
+       UART0 (211 bytes): ";63;;64;;65;;66;;67;;68;;69;;70;;71;;72;;73;;74;;75;;76;;77;..."
+[PASS] BP-08  Overrun: 100 bytes uden main-loop -> 0..62 ekkoes, 63..99 rapporteres som ";n;" (2 checks)
+       UART0 (74 bytes): ";255;;0;;1;\xC0\xC1\xC2\xC3\xC4\xC5\xC6\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD0\xD1\xD2\xD3\xD4\xD5\xD6\xD7\xD8\xD9\xDA\xDB\xDC\xDD\xDE\xDF\xE0\xE1\xE2\xE3\xE4\xE5\xE6\xE7\xE8\xE9\xEA\xEB\xEC\xED\xEE\xEF\xF0..."
+[PASS] BP-09  Overrun-rapport for 255 og 0 (wrap) formateres ";255;" og ";0;" (1 checks)
+[PASS] BP-10  Efter overrun sender PC'en '-' -> starttilstand, uafsendte bytes kasseres (4 checks)
+[PASS] BP-11  En dash 0x96 (Windows-1252 '-') virker ogsaa som overrun-kvittering (1 checks)
+       tabt=137  rapporteret: ";63;" .. ";125;" (278 tegn), ekko=63 bytes
+[PASS] BP-12  Kendt begraensning: mistes over 63 tal i traek, rapporteres kun de foerste 63 (4 checks)
+[PASS] BP-13  '_' (synk-fejl) midt i data -> starttilstand, SYNC+1, ventende bytes kasseres (3 checks)
+[PASS] BP-14  ':' midt i en koerende test -> navnet sendes, venter paa ';', gamle data kasseres (2 checks)
+[PASS] BP-15  Foerste byte efter ';' er data uanset vaerdi (fx '_' = 95) (2 checks)
+[PASS] BP-16  Hul i raekkefoelgen (10,11,13): 13 er data, og der synkes videre fra 14 (2 checks)
+[PASS] BP-17  '_' og ':' kommer foer main-loopen naar rundt -> kun ":Thor:" sendes, ingen gamle data (2 checks)
+[PASS] BP-18  ISR'en laegger nye bytes i bufferen mens main-loopen sender ekko -> intet tab, rigtig raekkefoelge (3 checks)
+[PASS] BP-19  '_' modtages midt i ekko-loekken -> loekken stopper med det samme (3 checks)
+[PASS] BP-20  Statistik til displayet: RX-taeller og de 5 seneste bytes (8 checks)
+
+Protokol: 20 passed, 0 failed

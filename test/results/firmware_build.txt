@@ -1,0 +1,14 @@
+Firmware-build med XC8 (samme flag som MPLAB-projektet + -Wextra), 2026-11-25 09:58
+$ xc8-cc -mcpu=ATmega328PB -mdfp=C:/Users/jma/.mchp_packs/Microchip/ATmega_DFP/3.6.299/xc8 -O0 -ffunction-sections -fdata-sections -fshort-enums -funsigned-char -funsigned-bitfields -Wall -Wextra -mno-const-data-in-progmem -Iinclude -D__ATmega328PB__ -Wl,--gc-sections src/*.c -o default.elf
+Microchip MPLAB XC8 C Compiler V3.00
+Info: Loading file: c:\program files (x86)\microchip\mplabxc8\v3.0.0\avr\avr\bin\../lib\ldscripts/avr5.xn
+exit code: 0
+advarsler: 0
+
+Hukommelse (fra --memorysummary):
+  Flash (program): 10469 af 32768 bytes brugt (32 %)
+  RAM (statisk):     386 af  2048 bytes brugt (19 %), resten er stak
+
+Disassembly af RingBuffer_Put (uddrag): Data[Head] skrives foer Head:
+    1ba8:  st Z, r18   ; Buffer->Data[Head] = Value
+    1bb6:  st Z, r18   ; Buffer->Head = NextHead  (1 instruktion = atomisk paa 8 bit)
